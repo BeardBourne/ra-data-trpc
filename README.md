@@ -726,7 +726,7 @@ resource's router is an ordinary tRPC router: put any procedure next to the conv
 - **A record action** is an operation on one record that isn't an edit of its fields: "publish", "issue a temporary
   password", "send the invoice again". Make it a procedure of the record's router taking its `id`, and call it from a
   button on the record's page or row (with `useRecordAction` from
-  [`ra-park-ui`](https://github.com/BeardBourne/ra-park-ui#record-actions), or ra-core's `useMutation`). Refresh the resource
+  [`park-ui-admin-kit`](https://github.com/BeardBourne/park-ui-admin-kit#record-actions), or ra-core's `useMutation`). Refresh the resource
   afterwards if the action changed it. Don't model it as an `update` with a magic field: the form would send it with
   every save, and undo would "undo" an email that has gone.
 - **A custom procedure** is anything that isn't about one record of a resource: a report, a dashboard's figures, an
