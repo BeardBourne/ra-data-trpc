@@ -1,5 +1,8 @@
 # ra-data-trpc
 
+[![CI](https://github.com/BeardBourne/ra-data-trpc/actions/workflows/ci.yml/badge.svg)](https://github.com/BeardBourne/ra-data-trpc/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
 A [react-admin](https://marmelab.com/react-admin/) `dataProvider` for
 [tRPC](https://trpc.io) v11 routers, and the server helpers that build those
 routers. The client implements all nine `DataProvider` methods on top of a plain
