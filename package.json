@@ -1,0 +1,93 @@
+{
+  "name": "ra-data-trpc",
+  "version": "0.1.0",
+  "private": false,
+  "description": "react-admin dataProvider for tRPC routers, and the server helpers that build routers in its shape. Not affiliated with Marmelab.",
+  "keywords": [
+    "data-provider",
+    "react-admin",
+    "ra-core",
+    "trpc",
+    "typescript",
+    "zod"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BeardBourne/ra-data-trpc.git"
+  },
+  "homepage": "https://github.com/BeardBourne/ra-data-trpc#readme",
+  "bugs": {
+    "url": "https://github.com/BeardBourne/ra-data-trpc/issues"
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./contract": "./src/test/contract.ts",
+    "./fields": "./src/fields.ts",
+    "./listInMemory": "./src/listInMemory.ts",
+    "./schemas": "./src/schemas.ts",
+    "./server": "./src/server/index.ts",
+    "./typed": "./src/typed.ts",
+    "./typedHooks": "./src/typedHooks.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@12.14.0",
+  "scripts": {
+    "lint": "eslint \"src/**/*.ts\"",
+    "test": "vitest run",
+    "tsc": "tsc --noEmit",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "es-toolkit": "1.53.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@testing-library/react": "16.3.3",
+    "@trpc/client": "11.36.8",
+    "@trpc/server": "11.36.8",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "eslint": "10.15.0",
+    "jsdom": "31.0.1",
+    "ra-core": "5.15.7",
+    "ra-data-fakerest": "5.15.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vitest": "5.1.0"
+  },
+  "peerDependencies": {
+    "@trpc/client": ">=11",
+    "@trpc/server": ">=11.32",
+    "ra-core": ">=5",
+    "vitest": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "@trpc/client": {
+      "optional": true
+    },
+    "@trpc/server": {
+      "optional": true
+    },
+    "ra-core": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
+  }
+}
