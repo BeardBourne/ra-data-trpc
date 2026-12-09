@@ -1,6 +1,7 @@
 # ra-data-trpc
 
 [![CI](https://github.com/BeardBourne/ra-data-trpc/actions/workflows/ci.yml/badge.svg)](https://github.com/BeardBourne/ra-data-trpc/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/ra-data-trpc.svg)](https://www.npmjs.com/package/ra-data-trpc)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 A [react-admin](https://marmelab.com/react-admin/) `dataProvider` for
