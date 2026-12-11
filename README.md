@@ -14,6 +14,8 @@ method, so your API needs no client-side adapter: the provider calls it as it
 is. Both sides ship in one package, so they always agree on one version of the
 convention.
 
+**Related:** if you're also choosing a UI kit, [`park-ui-admin-kit`](https://github.com/BeardBourne/park-ui-admin-kit) (by the same author) is a react-admin admin kit built on [Park UI](https://park-ui.com) 1.x recipes — a port of Marmelab's [Shadcn Admin Kit](https://github.com/marmelab/shadcn-admin-kit).
+
 ## Install
 
 ```sh
