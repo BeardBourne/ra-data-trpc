@@ -10,12 +10,12 @@ export { errorKindOf, isTrpcErrorKind, type TrpcErrorKind } from './errorKind';
 export type {
   MapTrpcError,
   TrpcCall,
-  TrpcErrorCode,
   TrpcErrorOverride,
   TrpcFailure,
 } from './httpErrorOf';
 export { listInMemory } from './listInMemory';
 export type { TrpcListParams } from './listParams';
+export type { TrpcErrorCode } from './trpcClientError';
 export {
   raAnyListOutput,
   raCreateInput,

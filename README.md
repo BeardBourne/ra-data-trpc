@@ -180,7 +180,9 @@ transport without `data`) is rethrown untouched.
 | `unknown`      | anything else (`INTERNAL_SERVER_ERROR`, `NOT_IMPLEMENTED`, …)                                                                       |
 
 `errorKindOf(error)` reads the kind of anything the provider rejected with, `network` failures included (they are not
-`HttpError`s), and of an `HttpError` from elsewhere by its status. `isTrpcErrorKind(value)` checks a value:
+`HttpError`s), and of an `HttpError` from elsewhere by its status. It also reads the `TRPCClientError` of a call you make
+with your tRPC client yourself, for a [record action or a custom
+procedure](#beyond-crud-record-actions-and-custom-procedures). `isTrpcErrorKind(value)` checks a value:
 
 ```ts
 import { errorKindOf } from 'ra-data-trpc';
@@ -727,7 +729,8 @@ Any other error goes to your router's `errorFormatter` as before.
 
 Not everything an admin does is a create, read, update or delete, and nothing here asks you to make it one. The
 resource's router is an ordinary tRPC router: put any procedure next to the convention's (`posts.publish` beside
-`posts.update`), and call it with your tRPC client.
+`posts.update`), and call it with your tRPC client. [`errorKindOf`](#error-kinds) says why such a call failed, as it does
+for the provider's.
 
 - **A record action** is an operation on one record that isn't an edit of its fields: "publish", "issue a temporary
   password", "send the invoice again". Make it a procedure of the record's router taking its `id`, and call it from a

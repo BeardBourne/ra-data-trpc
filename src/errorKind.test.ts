@@ -52,6 +52,13 @@ const rejectionOf = (
       (error: unknown) => error
     );
 
+/** What a call of the app's own rejects with, past the data provider. */
+const failureOf = (client: ReturnType<typeof clientOf>, id: string) =>
+  client.query('posts.get', { id }).then(
+    () => expect.unreachable('the call should fail'),
+    (error: unknown) => error
+  );
+
 describe('the kind of a failed call', () => {
   it.each<[TRPC_ERROR_CODE_KEY, TrpcErrorKind]>([
     ['UNAUTHORIZED', 'unauthorized'],
@@ -114,6 +121,32 @@ describe('the kind of a failed call', () => {
     expect(error).not.toBeInstanceOf(HttpError);
     expect(errorKindOf(error)).toBe('network');
     expect(errorKindOf(offline)).toBe('network');
+  });
+
+  it.each<[TRPC_ERROR_CODE_KEY, TrpcErrorKind]>([
+    ['UNAUTHORIZED', 'unauthorized'],
+    ['CONFLICT', 'conflict'],
+    ['BAD_GATEWAY', 'unavailable'],
+    ['INTERNAL_SERVER_ERROR', 'unknown'],
+  ])(
+    'is read from a call made with the tRPC client itself: %s is %s',
+    async (code, kind) => {
+      const error = await failureOf(clientOf(serverFetch), code);
+      expect(error).toBeInstanceOf(TRPCClientError);
+      expect(errorKindOf(error)).toBe(kind);
+    }
+  );
+
+  it('is read from such a call that only a gateway answered, or nobody', async () => {
+    // In JSON: of any other answer tRPC's client keeps no status.
+    const gateway = clientOf(() =>
+      Promise.resolve(Response.json({ message: 'Too many' }, { status: 429 }))
+    );
+    expect(errorKindOf(await failureOf(gateway, 'CONFLICT'))).toBe('tooMany');
+    const offline = clientOf(() =>
+      Promise.reject(new TypeError('Failed to fetch'))
+    );
+    expect(errorKindOf(await failureOf(offline, 'CONFLICT'))).toBe('network');
   });
 
   it('is unknown for anything else', () => {
