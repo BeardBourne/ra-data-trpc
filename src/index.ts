@@ -14,12 +14,12 @@ export {
 export type {
   MapTrpcError,
   TrpcCall,
-  TrpcErrorCode,
   TrpcErrorOverride,
   TrpcFailure,
 } from './httpErrorOf.ts';
 export { listInMemory } from './listInMemory.ts';
 export type { TrpcListParams } from './listParams.ts';
+export type { TrpcErrorCode } from './trpcClientError.ts';
 export {
   raAnyListOutput,
   raCreateInput,

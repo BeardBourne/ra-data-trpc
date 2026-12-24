@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { answerOf, trpcClientErrorLike } from './trpcClientError.ts';
 
 const trpcErrorKinds = [
   'unauthorized',
@@ -72,7 +73,8 @@ const isNetworkFailure = (error: unknown): boolean =>
 
 /**
  * The kind of anything the data provider rejected with: the `kind` of its `HttpError` (else that of its status),
- * `network` when no response came, else `unknown`.
+ * `network` when no response came, else `unknown`. It reads the `TRPCClientError` of a call made with the tRPC client
+ * itself (a record action, a custom procedure) as well, by the status the server answered.
  *
  * ```ts
  * switch (errorKindOf(error)) {
@@ -83,12 +85,16 @@ const isNetworkFailure = (error: unknown): boolean =>
  * ```
  */
 export const errorKindOf = (error: unknown): TrpcErrorKind => {
-  const httpError = httpErrorLike.safeParse(error);
-  return httpError.success
-    ? isTrpcErrorKind(httpError.data.body?.kind)
-      ? httpError.data.body.kind
-      : errorKindOfStatus(httpError.data.status)
-    : isNetworkFailure(error)
-      ? 'network'
-      : 'unknown';
+  const httpError = httpErrorLike.safeParse(error).data;
+  const clientError = trpcClientErrorLike.safeParse(error).data;
+  const status =
+    httpError?.status ??
+    (clientError === undefined ? undefined : answerOf(clientError).status);
+  return isTrpcErrorKind(httpError?.body?.kind)
+    ? httpError.body.kind
+    : status !== undefined
+      ? errorKindOfStatus(status)
+      : isNetworkFailure(error)
+        ? 'network'
+        : 'unknown';
 };
