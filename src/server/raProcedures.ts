@@ -4,10 +4,10 @@ import type {
   TRPCUnsetMarker,
 } from '@trpc/server';
 import { TRPCError } from '@trpc/server';
-import type { raPageInfo, raPagination, raSort } from '../schemas';
-import { raAnyListOutput, raFilter, raListInput } from '../schemas';
+import type { raPageInfo, raPagination, raSort } from '../schemas.ts';
+import { raAnyListOutput, raFilter, raListInput } from '../schemas.ts';
 import { z } from 'zod';
-import { raErrorFormatter } from './raError';
+import { raErrorFormatter } from './raError.ts';
 
 /**
  * The app's base procedure (its tRPC instance's procedure with the auth middleware), before any input or output: each

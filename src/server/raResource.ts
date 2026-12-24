@@ -2,7 +2,7 @@ import {
   TRPC_ERROR_CODES_BY_KEY,
   type TRPC_ERROR_CODE_KEY,
 } from '@trpc/server/rpc';
-import { raFilter } from '../schemas';
+import { raFilter } from '../schemas.ts';
 import { isEqual } from 'es-toolkit';
 import { z } from 'zod';
 import {
@@ -10,14 +10,14 @@ import {
   listFromAll,
   listFromPages,
   type RaPageLoader,
-} from './inMemory';
-import { raError } from './raError';
+} from './inMemory.ts';
+import { raError } from './raError.ts';
 import {
   type BaseProcedure,
   type Ctx,
   raNotFound,
   raProcedures,
-} from './raProcedures';
+} from './raProcedures.ts';
 
 type MaybePromise<T> = T | Promise<T>;
 

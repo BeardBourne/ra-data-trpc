@@ -14,7 +14,7 @@ import {
   type UseRecordContextParams,
 } from 'ra-core';
 import type { AnyRouter } from '@trpc/server';
-import type { RecordOf, ResourceName } from './typed';
+import type { RecordOf, ResourceName } from './typed.ts';
 
 /** ra-core's hooks take records with an `id`; a resource whose record has none gets `never`. */
 type RaRecordOf<R> = R extends RaRecord ? R : never;

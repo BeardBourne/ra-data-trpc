@@ -1,6 +1,6 @@
-import { listInMemory } from '../listInMemory';
-import type { RaListQuery, RaListResult } from './raProcedures';
-import { raNotFound } from './raProcedures';
+import { listInMemory } from '../listInMemory.ts';
+import type { RaListQuery, RaListResult } from './raProcedures.ts';
+import { raNotFound } from './raProcedures.ts';
 
 type MaybePromise<T> = T | Promise<T>;
 

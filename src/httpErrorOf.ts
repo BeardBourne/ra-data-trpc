@@ -1,13 +1,13 @@
 import { uniqBy } from 'es-toolkit';
 import { HttpError } from 'ra-core';
 import { z } from 'zod';
-import type { ProcedureName } from './createTrpcDataProvider';
-import { errorKindOfStatus, type TrpcErrorKind } from './errorKind';
+import type { ProcedureName } from './createTrpcDataProvider.ts';
+import { errorKindOfStatus, type TrpcErrorKind } from './errorKind.ts';
 import {
   answerOf,
   trpcClientErrorLike,
   type TrpcErrorCode,
-} from './trpcClientError';
+} from './trpcClientError.ts';
 
 type ErrorTree = {
   errors: Array<string>;

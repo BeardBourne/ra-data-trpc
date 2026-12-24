@@ -1,8 +1,8 @@
 import { initTRPC } from '@trpc/server';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-import { raResource } from './raResource';
-import { raSyncLinks } from './raSyncLinks';
+import { raResource } from './raResource.ts';
+import { raSyncLinks } from './raSyncLinks.ts';
 
 const setup = (current: Array<string>) => {
   const rows = new Set(current);

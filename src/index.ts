@@ -5,17 +5,21 @@ export {
   type TrpcMutation,
   type TrpcTransport,
   type WriteProcedureName,
-} from './createTrpcDataProvider';
-export { errorKindOf, isTrpcErrorKind, type TrpcErrorKind } from './errorKind';
+} from './createTrpcDataProvider.ts';
+export {
+  errorKindOf,
+  isTrpcErrorKind,
+  type TrpcErrorKind,
+} from './errorKind.ts';
 export type {
   MapTrpcError,
   TrpcCall,
   TrpcErrorOverride,
   TrpcFailure,
-} from './httpErrorOf';
-export { listInMemory } from './listInMemory';
-export type { TrpcListParams } from './listParams';
-export type { TrpcErrorCode } from './trpcClientError';
+} from './httpErrorOf.ts';
+export { listInMemory } from './listInMemory.ts';
+export type { TrpcListParams } from './listParams.ts';
+export type { TrpcErrorCode } from './trpcClientError.ts';
 export {
   raAnyListOutput,
   raCreateInput,
@@ -35,4 +39,4 @@ export {
   raSort,
   raUpdateInput,
   raUpdateManyInput,
-} from './schemas';
+} from './schemas.ts';

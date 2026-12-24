@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { answerOf, trpcClientErrorLike } from './trpcClientError';
+import { answerOf, trpcClientErrorLike } from './trpcClientError.ts';
 
 const trpcErrorKinds = [
   'unauthorized',

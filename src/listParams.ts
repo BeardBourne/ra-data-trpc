@@ -1,6 +1,6 @@
 import type { SortPayload } from 'ra-core';
 import { z } from 'zod';
-import { raFilter } from './schemas';
+import { raFilter } from './schemas.ts';
 
 /**
  * What a resource's lists accept, to check `filter` and `sort` before they are sent: values read from the URL (an old

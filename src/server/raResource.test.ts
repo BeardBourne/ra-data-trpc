@@ -1,8 +1,8 @@
 import { initTRPC, TRPCError } from '@trpc/server';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-import { raCompositeId, raOptional } from '../fields';
-import { raRefusing, raResource } from './raResource';
+import { raCompositeId, raOptional } from '../fields.ts';
+import { raRefusing, raResource } from './raResource.ts';
 
 const Note = z.object({
   id: z.number(),

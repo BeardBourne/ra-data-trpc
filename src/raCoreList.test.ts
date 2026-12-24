@@ -10,8 +10,8 @@ import { z } from 'zod';
 import {
   createTrpcDataProvider,
   type TrpcTransport,
-} from './createTrpcDataProvider';
-import { raResource } from './server';
+} from './createTrpcDataProvider.ts';
+import { raResource } from './server/index.ts';
 
 /*
  * A list that pages by cursor, end to end: `raResource({ page })` on the server, a real tRPC client, the provider, and

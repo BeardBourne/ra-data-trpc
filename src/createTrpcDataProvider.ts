@@ -15,10 +15,10 @@ import type {
   UpdateParams,
 } from 'ra-core';
 import { z } from 'zod';
-import { httpErrorOf, type MapTrpcError } from './httpErrorOf';
-import { checkedListParams, type TrpcListParams } from './listParams';
-import { type CursorMemory, cursorMemory } from './cursorMemory';
-import { raAnyListOutput, raIdsOutput, raRecord } from './schemas';
+import { httpErrorOf, type MapTrpcError } from './httpErrorOf.ts';
+import { checkedListParams, type TrpcListParams } from './listParams.ts';
+import { type CursorMemory, cursorMemory } from './cursorMemory.ts';
+import { raAnyListOutput, raIdsOutput, raRecord } from './schemas.ts';
 
 type RequestOptions = { signal?: AbortSignal | undefined };
 
