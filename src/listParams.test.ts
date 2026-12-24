@@ -4,7 +4,7 @@ import {
   createTrpcDataProvider,
   type TrpcDataProviderOptions,
   type TrpcTransport,
-} from './createTrpcDataProvider';
+} from './createTrpcDataProvider.ts';
 
 const recordingTransport = () => {
   const query = vi.fn<TrpcTransport['query']>(() =>

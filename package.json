@@ -21,6 +21,7 @@
     "url": "https://github.com/BeardBourne/ra-data-trpc/issues"
   },
   "files": [
+    "dist",
     "src",
     "LICENSE",
     "README.md",
@@ -28,22 +29,25 @@
   ],
   "type": "module",
   "sideEffects": false,
-  "main": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./contract": "./src/test/contract.ts",
-    "./fields": "./src/fields.ts",
-    "./listInMemory": "./src/listInMemory.ts",
-    "./schemas": "./src/schemas.ts",
-    "./server": "./src/server/index.ts",
-    "./typed": "./src/typed.ts",
-    "./typedHooks": "./src/typedHooks.ts"
+    ".": "./dist/index.js",
+    "./contract": "./dist/test/contract.js",
+    "./fields": "./dist/fields.js",
+    "./listInMemory": "./dist/listInMemory.js",
+    "./schemas": "./dist/schemas.js",
+    "./server": "./dist/server/index.js",
+    "./typed": "./dist/typed.js",
+    "./typedHooks": "./dist/typedHooks.js"
   },
   "publishConfig": {
     "access": "public"
   },
   "packageManager": "pnpm@12.14.0",
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm build",
     "lint": "eslint \"src/**/*.ts\"",
     "test": "vitest run",
     "tsc": "tsc --noEmit",

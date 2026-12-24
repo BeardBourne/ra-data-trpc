@@ -12,8 +12,12 @@ import {
   createTrpcDataProvider,
   type TrpcDataProviderOptions,
   type TrpcTransport,
-} from './createTrpcDataProvider';
-import { errorKindOf, isTrpcErrorKind, type TrpcErrorKind } from './errorKind';
+} from './createTrpcDataProvider.ts';
+import {
+  errorKindOf,
+  isTrpcErrorKind,
+  type TrpcErrorKind,
+} from './errorKind.ts';
 
 const t = initTRPC.create({ isDev: false });
 

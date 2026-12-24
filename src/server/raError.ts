@@ -39,8 +39,12 @@ export const raError = (
   throw new RaError({ code, key, field });
 };
 
-/** `z.treeifyError`'s shape, which ra-data-trpc reads from `data.zodError`. */
-type ErrorTree = {
+/**
+ * `z.treeifyError`'s shape, which ra-data-trpc reads from `data.zodError`. The builders' declarations name it.
+ *
+ * @package
+ */
+export type ErrorTree = {
   errors: Array<string>;
   properties?: Record<string, ErrorTree>;
 };
