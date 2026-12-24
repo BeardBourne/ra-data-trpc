@@ -1,13 +1,13 @@
 import { createTRPCUntypedClient, httpLink } from '@trpc/client';
 import { type AnyTRPCRouter, initTRPC, TRPCError } from '@trpc/server';
 import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
-import { createTrpcDataProvider } from '../createTrpcDataProvider';
+import { createTrpcDataProvider } from '../createTrpcDataProvider.ts';
 import { HttpError } from 'ra-core';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-import { getFromAll, listFromAll } from './inMemory';
-import { raError, RaError } from './raError';
-import { raProcedures } from './raProcedures';
+import { getFromAll, listFromAll } from './inMemory.ts';
+import { raError, RaError } from './raError.ts';
+import { raProcedures } from './raProcedures.ts';
 
 const User = z.object({
   id: z.email(),

@@ -1,8 +1,8 @@
 import { uniqBy } from 'es-toolkit';
 import { HttpError } from 'ra-core';
 import { z } from 'zod';
-import type { ProcedureName } from './createTrpcDataProvider';
-import { errorKindOfStatus, type TrpcErrorKind } from './errorKind';
+import type { ProcedureName } from './createTrpcDataProvider.ts';
+import { errorKindOfStatus, type TrpcErrorKind } from './errorKind.ts';
 
 /** tRPC's error codes and the HTTP status `@trpc/server` answers each with. */
 const HTTP_STATUS_OF_CODE = {

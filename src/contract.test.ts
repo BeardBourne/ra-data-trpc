@@ -4,9 +4,9 @@ import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
 import type { DataProvider } from 'ra-core';
 import fakeRestProvider from 'ra-data-fakerest';
 import { z } from 'zod';
-import { contractSeed, describeDataProviderContract } from './test/contract';
-import { createTrpcDataProvider } from './createTrpcDataProvider';
-import { listInMemory } from './listInMemory';
+import { contractSeed, describeDataProviderContract } from './test/contract.ts';
+import { createTrpcDataProvider } from './createTrpcDataProvider.ts';
+import { listInMemory } from './listInMemory.ts';
 import {
   raCreateInput,
   raDeleteInput,
@@ -19,7 +19,7 @@ import {
   raRecord,
   raUpdateInput,
   raUpdateManyInput,
-} from './schemas';
+} from './schemas.ts';
 
 /*
  * The same contract runs against react-admin's in-memory `ra-data-fakerest`

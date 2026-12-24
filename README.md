@@ -37,6 +37,9 @@ Every peer is optional: install the ones of the entry points you import. The
 client entry never imports `@trpc/server`, and `./server` never imports ra-core
 or `@trpc/client`, so neither side's bundle carries the other's.
 
+Everything is published as compiled ES modules with type declarations, so Node
+runs `ra-data-trpc/server` as it is, without a bundler or a TypeScript loader.
+
 ## Client
 
 ```ts
@@ -787,7 +790,12 @@ pnpm install
 pnpm lint
 pnpm tsc
 pnpm test
+pnpm build # dist/, which is what the package publishes
 ```
+
+`src/package.test.ts` builds the package and imports its entry points in Node on
+its own. Relative imports name their file with its extension (`./schemas.ts`),
+which the build turns into `./schemas.js`.
 
 ## License
 

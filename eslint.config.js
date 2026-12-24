@@ -8,7 +8,7 @@ const noTrpcServer = {
 };
 
 export default tseslint.config(
-  { ignores: ['node_modules', 'coverage'] },
+  { ignores: ['node_modules', 'coverage', 'dist'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

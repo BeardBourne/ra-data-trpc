@@ -1,7 +1,7 @@
 import type { DataProvider } from 'ra-core';
 import { describe, expect, it } from 'vitest';
 import type { z } from 'zod';
-import { raRecord } from '../schemas';
+import { raRecord } from '../schemas.ts';
 
 type Rec = z.infer<typeof raRecord>;
 

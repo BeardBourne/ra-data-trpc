@@ -12,8 +12,8 @@ import {
   createTrpcDataProvider,
   type TrpcDataProviderOptions,
   type TrpcTransport,
-} from './createTrpcDataProvider';
-import { raRecord, raUpdateInput } from './schemas';
+} from './createTrpcDataProvider.ts';
+import { raRecord, raUpdateInput } from './schemas.ts';
 
 const post = z.object({
   title: z.string().min(3, 'too short'),

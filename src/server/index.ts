@@ -1,10 +1,10 @@
-export { listFromPages, type RaPageLoader } from './inMemory';
-export { RaError, raError, raErrorFormatter } from './raError';
+export { listFromPages, type RaPageLoader } from './inMemory.ts';
+export { RaError, raError, raErrorFormatter } from './raError.ts';
 export {
   raNotFound,
   raProcedures,
   type RaListQuery,
   type RaListResult,
-} from './raProcedures';
-export { raRefusing, raResource, type RaRefusals } from './raResource';
-export { type RaLinkChanges, raSyncLinks } from './raSyncLinks';
+} from './raProcedures.ts';
+export { raRefusing, raResource, type RaRefusals } from './raResource.ts';
+export { type RaLinkChanges, raSyncLinks } from './raSyncLinks.ts';

@@ -1,7 +1,7 @@
 import { initTRPC } from '@trpc/server';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import { z } from 'zod';
-import { raProcedures, raResource } from './server';
+import { raProcedures, raResource } from './server/index.ts';
 import {
   createTypedResources,
   type FieldPath,
@@ -9,7 +9,7 @@ import {
   type RecordOf,
   type ResourceName,
   type TypedResources,
-} from './typed';
+} from './typed.ts';
 
 const t = initTRPC.create();
 

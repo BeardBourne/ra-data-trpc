@@ -25,8 +25,8 @@ import { z, ZodError } from 'zod';
 import {
   createTrpcDataProvider,
   type TrpcDataProviderOptions,
-} from './createTrpcDataProvider';
-import { raGetInput, raRecord, raUpdateInput } from './schemas';
+} from './createTrpcDataProvider.ts';
+import { raGetInput, raRecord, raUpdateInput } from './schemas.ts';
 
 /*
  * react-admin itself, not app code, shows what the server said: the field

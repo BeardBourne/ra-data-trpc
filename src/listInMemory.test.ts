@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { listInMemory } from './listInMemory';
+import { listInMemory } from './listInMemory.ts';
 
 const records = [
   { id: 1, name: 'Island', status: 'viewable' },

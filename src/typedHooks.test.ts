@@ -6,9 +6,9 @@ import fakeRestDataProvider from 'ra-data-fakerest';
 import { createElement as h, type ReactNode } from 'react';
 import { afterEach, describe, expect, expectTypeOf, it } from 'vitest';
 import { z } from 'zod';
-import { listInMemory } from './listInMemory';
-import { raProcedures } from './server';
-import { createTypedHooks } from './typedHooks';
+import { listInMemory } from './listInMemory.ts';
+import { raProcedures } from './server/index.ts';
+import { createTypedHooks } from './typedHooks.ts';
 
 const t = initTRPC.create();
 

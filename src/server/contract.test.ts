@@ -1,14 +1,17 @@
 import { createTRPCUntypedClient, httpLink } from '@trpc/client';
 import { initTRPC } from '@trpc/server';
 import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
-import { createTrpcDataProvider } from '../createTrpcDataProvider';
-import { contractSeed, describeDataProviderContract } from '../test/contract';
-import { raIdentifier, raRecord } from '../schemas';
+import { createTrpcDataProvider } from '../createTrpcDataProvider.ts';
+import {
+  contractSeed,
+  describeDataProviderContract,
+} from '../test/contract.ts';
+import { raIdentifier, raRecord } from '../schemas.ts';
 import type { DataProvider } from 'ra-core';
 import { z } from 'zod';
-import { getFromAll, listFromAll } from './inMemory';
-import { raProcedures } from './raProcedures';
-import { raResource } from './raResource';
+import { getFromAll, listFromAll } from './inMemory.ts';
+import { raProcedures } from './raProcedures.ts';
+import { raResource } from './raResource.ts';
 
 /*
  * ra-data-trpc's DataProvider contract, against routers built with `raProcedures`, and with `raResource`, over an

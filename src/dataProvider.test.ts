@@ -4,7 +4,7 @@ import {
   createTrpcDataProvider,
   type TrpcMutation,
   type TrpcTransport,
-} from './createTrpcDataProvider';
+} from './createTrpcDataProvider.ts';
 
 type Call = {
   kind: 'query' | 'mutation';
